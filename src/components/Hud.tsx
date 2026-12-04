@@ -119,8 +119,12 @@ export function PlaybackHud() {
 
   return (
     <div className="hud" id="pb">
-      <div className="ev">{event.name}</div>
-      <div className="dt num">{event.date}</div>
+      <div className="ev" id="ev">
+        {event.name}
+      </div>
+      <div className="dt num" id="edt">
+        {event.date}
+      </div>
       <div className="pb">
         <button
           id="prev"

@@ -346,6 +346,7 @@ input:focus-visible {
 }
 
 #panel .img {
+  position: relative;
   height: 150px;
   border-radius: 14px;
   background: #7b7b7b;
@@ -359,9 +360,12 @@ input:focus-visible {
 }
 
 #panel .img img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 #panel h2 {
@@ -481,6 +485,12 @@ input:focus-visible {
     gap: 6px;
   }
 
+  /* Julian dates do not fit beside the local time and sidereal clock. */
+  #info span:nth-child(3),
+  #info span:nth-child(4) {
+    display: none;
+  }
+
   #res {
     display: none;
   }
@@ -489,8 +499,15 @@ input:focus-visible {
     right: calc(var(--pad) + 68px);
     left: var(--pad);
     width: auto;
-    top: 68px;
+    top: 84px;
     bottom: 110px;
+  }
+
+  /* The panel owns the lower screen while it is open; keep the playback
+     strip and the sun notice from bleeding through it. */
+  #app.open #pb,
+  #app.open #sunbar {
+    display: none;
   }
 
   #pb {
