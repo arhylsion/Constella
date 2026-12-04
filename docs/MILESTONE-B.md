@@ -289,6 +289,9 @@ are date jumps with a clear explanatory note rather than a visual claim.
 - Keep Vercel as the target. Main remains a preview/production branch.
 - Add a short release checklist: `typecheck`, unit tests, data validation,
   production build, Playwright smoke, preview review, merge, tag `v0.2.0`.
+- Run `npm audit` and resolve the current PostCSS advisories, either by a
+  compatible Next patch or the Next 16 upgrade on a preview branch. Do not ship
+  a release with known high-severity advisories.
 - Add `docs/DATA.md` describing rebuild steps and source licenses.
 - Update the README roadmap and remove "later addition" promises that are now
   either delivered or explicitly deferred.
